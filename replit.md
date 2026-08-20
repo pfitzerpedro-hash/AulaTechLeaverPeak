@@ -1,6 +1,6 @@
-# [Project name]
+# TrueNorth Control Tower
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Central de operações para rastrear cargas, validar NCM, acompanhar compliance e automatizar rotinas de comércio exterior.
 
 ## Run & Operate
 
@@ -22,15 +22,21 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/truenorth-control-tower` — aplicativo web operacional e rotas da experiência.
+- `artifacts/api-server/src/routes/operations.ts` — dashboard, cargas, NCM, automações e seed inicial.
+- `lib/api-spec/openapi.yaml` — contrato único da API.
+- `lib/db/src/schema/` — tabelas persistidas de cargas, atividade e automações.
+- `artifacts/truenorth-design-system-app` — design system TrueNorth consumido pelo app.
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- A API é definida primeiro em OpenAPI e gera hooks React Query e schemas Zod.
+- O primeiro acesso inicializa poucos dados operacionais de demonstração no banco de desenvolvimento.
+- A interface consome o design system TrueNorth como pacote workspace, sem duplicar tokens ou componentes.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Usuários podem acompanhar indicadores de operação, filtrar e criar cargas, abrir detalhes e atualizar status, validar NCM com estimativa tributária e alertas, e ativar ou desativar automações.
 
 ## User preferences
 
@@ -38,7 +44,8 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Depois de alterar `lib/api-spec/openapi.yaml`, execute `pnpm --filter @workspace/api-spec run codegen` antes de tocar nos hooks ou rotas.
+- Valide com `pnpm run typecheck` e reinicie os workflows gerenciados após mudanças de API ou toolchain.
 
 ## Pointers
 
