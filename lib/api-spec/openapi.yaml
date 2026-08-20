@@ -10,6 +10,14 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: operations
+    description: Operational overview and activity
+  - name: shipments
+    description: Cargo tracking operations
+  - name: compliance
+    description: NCM and customs compliance
+  - name: automations
+    description: Workflow automation rules
 paths:
   /healthz:
     get:
@@ -24,7 +32,163 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /dashboard:
+    get:
+      operationId: getDashboard
+      tags: [operations]
+      summary: Get operational dashboard
+      responses:
+        "200":
+          description: Operational dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dashboard"
+  /activities:
+    get:
+      operationId: getActivities
+      tags: [operations]
+      summary: Get recent operational activity
+      responses:
+        "200":
+          description: Recent activity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Activity"
+  /shipments:
+    get:
+      operationId: listShipments
+      tags: [shipments]
+      summary: List tracked shipments
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [all, in_transit, customs, delivered, attention]
+            default: all
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Shipment list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Shipment"
+    post:
+      operationId: createShipment
+      tags: [shipments]
+      summary: Create a tracked shipment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShipmentInput"
+      responses:
+        "201":
+          description: Shipment created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Shipment"
+  /shipments/{id}:
+    get:
+      operationId: getShipment
+      tags: [shipments]
+      summary: Get shipment details
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Shipment details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Shipment"
+        "404":
+          description: Shipment not found
+    patch:
+      operationId: updateShipment
+      tags: [shipments]
+      summary: Update shipment status and milestones
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShipmentUpdate"
+      responses:
+        "200":
+          description: Shipment updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Shipment"
+  /ncm/validate:
+    post:
+      operationId: validateNcm
+      tags: [compliance]
+      summary: Validate an NCM classification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NcmValidationInput"
+      responses:
+        "200":
+          description: NCM validation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NcmValidation"
+  /automations:
+    get:
+      operationId: listAutomations
+      tags: [automations]
+      summary: List automation rules
+      responses:
+        "200":
+          description: Automation rules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Automation"
+  /automations/{id}/toggle:
+    post:
+      operationId: toggleAutomation
+      tags: [automations]
+      summary: Toggle an automation rule
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Updated automation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Automation"
 components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
   schemas:
     HealthStatus:
       type: object
@@ -33,4 +197,131 @@ components:
           type: string
       required:
         - status
+    Shipment:
+      type: object
+      required: [id, reference, supplier, origin, destination, mode, eta, status, progress, risk, ncm, value, lastEvent]
+      properties:
+        id: { type: integer }
+        reference: { type: string }
+        supplier: { type: string }
+        origin: { type: string }
+        destination: { type: string }
+        mode:
+          type: string
+          enum: [air, sea, road]
+        eta: { type: string }
+        status:
+          type: string
+          enum: [in_transit, customs, delivered, attention]
+        progress: { type: integer, minimum: 0, maximum: 100 }
+        risk:
+          type: string
+          enum: [low, medium, high]
+        ncm: { type: string }
+        value: { type: number }
+        lastEvent: { type: string }
+        updatedAt: { type: string }
+    ShipmentInput:
+      type: object
+      required: [reference, supplier, origin, destination, mode, eta, ncm, value]
+      properties:
+        reference: { type: string, minLength: 1 }
+        supplier: { type: string, minLength: 1 }
+        origin: { type: string, minLength: 1 }
+        destination: { type: string, minLength: 1 }
+        mode:
+          type: string
+          enum: [air, sea, road]
+        eta: { type: string, minLength: 1 }
+        ncm: { type: string, minLength: 4 }
+        value: { type: number, minimum: 0 }
+    ShipmentUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [in_transit, customs, delivered, attention]
+        progress: { type: integer, minimum: 0, maximum: 100 }
+        lastEvent: { type: string }
+        risk:
+          type: string
+          enum: [low, medium, high]
+    Dashboard:
+      type: object
+      required: [activeShipments, attentionItems, customsClearance, avoidedFines, complianceRate, monthlyTrend]
+      properties:
+        activeShipments: { type: integer }
+        attentionItems: { type: integer }
+        customsClearance: { type: number }
+        avoidedFines: { type: number }
+        complianceRate: { type: number }
+        monthlyTrend:
+          type: array
+          items:
+            $ref: "#/components/schemas/TrendPoint"
+        statusBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/BreakdownPoint"
+    TrendPoint:
+      type: object
+      required: [month, value]
+      properties:
+        month: { type: string }
+        value: { type: number }
+    BreakdownPoint:
+      type: object
+      required: [label, value]
+      properties:
+        label: { type: string }
+        value: { type: integer }
+    Activity:
+      type: object
+      required: [id, title, description, timestamp, tone]
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        description: { type: string }
+        timestamp: { type: string }
+        tone:
+          type: string
+          enum: [success, warning, danger, neutral]
+    NcmValidationInput:
+      type: object
+      required: [ncm, description]
+      properties:
+        ncm: { type: string, minLength: 4 }
+        description: { type: string, minLength: 3 }
+    NcmValidation:
+      type: object
+      required: [ncm, status, confidence, summary, taxes, alerts]
+      properties:
+        ncm: { type: string }
+        status:
+          type: string
+          enum: [approved, review, risk]
+        confidence: { type: number }
+        summary: { type: string }
+        taxes:
+          type: object
+          required: [ii, ipi, pisCofins, icms]
+          properties:
+            ii: { type: number }
+            ipi: { type: number }
+            pisCofins: { type: number }
+            icms: { type: number }
+        alerts:
+          type: array
+          items: { type: string }
+    Automation:
+      type: object
+      required: [id, name, description, trigger, action, active, runs]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        description: { type: string }
+        trigger: { type: string }
+        action: { type: string }
+        active: { type: boolean }
+        runs: { type: integer }
 

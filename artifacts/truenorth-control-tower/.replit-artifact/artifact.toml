@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "TrueNorth Control Tower"
+description = "Aplicativo operacional para rastrear cargas, validar NCM, acompanhar compliance e automatizar rotinas de comércio exterior para importadores e despachantes."
+version = "1.0.0"
+id = "artifacts/truenorth-control-tower"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18137
+
+[services.development]
+run = "pnpm --filter @workspace/truenorth-control-tower run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/truenorth-control-tower", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/truenorth-control-tower/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18137"
+BASE_PATH = "/"

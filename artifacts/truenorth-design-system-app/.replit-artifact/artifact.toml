@@ -1,0 +1,19 @@
+kind = "design-system"
+previewPath = "/truenorth-design-system-app/"
+title = "TrueNorth Design System"
+description = "Biblioteca visual e de componentes para aplicações de compliance e operações de comércio exterior."
+version = "1.0.0"
+id = "artifacts/truenorth-design-system-app"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/truenorth-design-system-app/" ]
+localPort = 21048
+
+[services.development]
+run = "pnpm --filter @workspace/truenorth-design-system-app run dev"
+
+[services.env]
+PORT = "21048"
+BASE_PATH = "/truenorth-design-system-app/"
