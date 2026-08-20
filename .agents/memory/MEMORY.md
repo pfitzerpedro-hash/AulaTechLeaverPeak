@@ -1,0 +1,1 @@
+- [Orval/Zod compatibility](orval-zod-compatibility.md) — generated integer schemas must match the installed Zod runtime before API codegen can typecheck.

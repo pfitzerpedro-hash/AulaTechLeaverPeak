@@ -21,8 +21,8 @@ export const HealthCheckResponse = zod.object({
  * @summary Get operational dashboard
  */
 export const GetDashboardResponse = zod.object({
-  "activeShipments": zod.int(),
-  "attentionItems": zod.int(),
+  "activeShipments": zod.number(),
+  "attentionItems": zod.number(),
   "customsClearance": zod.number(),
   "avoidedFines": zod.number(),
   "complianceRate": zod.number(),
@@ -32,7 +32,7 @@ export const GetDashboardResponse = zod.object({
 })),
   "statusBreakdown": zod.array(zod.object({
   "label": zod.string(),
-  "value": zod.int()
+  "value": zod.number()
 })).optional()
 })
 
@@ -41,7 +41,7 @@ export const GetDashboardResponse = zod.object({
  * @summary Get recent operational activity
  */
 export const GetActivitiesResponseItem = zod.object({
-  "id": zod.int(),
+  "id": zod.number(),
   "title": zod.string(),
   "description": zod.string(),
   "timestamp": zod.string(),
@@ -66,7 +66,7 @@ export const listShipmentsResponseProgressMax = 100;
 
 
 export const ListShipmentsResponseItem = zod.object({
-  "id": zod.int(),
+  "id": zod.number(),
   "reference": zod.string(),
   "supplier": zod.string(),
   "origin": zod.string(),
@@ -74,7 +74,7 @@ export const ListShipmentsResponseItem = zod.object({
   "mode": zod.enum(['air', 'sea', 'road']),
   "eta": zod.string(),
   "status": zod.enum(['in_transit', 'customs', 'delivered', 'attention']),
-  "progress": zod.int().min(listShipmentsResponseProgressMin).max(listShipmentsResponseProgressMax),
+  "progress": zod.number().min(listShipmentsResponseProgressMin).max(listShipmentsResponseProgressMax),
   "risk": zod.enum(['low', 'medium', 'high']),
   "ncm": zod.string(),
   "value": zod.number(),
@@ -115,7 +115,7 @@ export const createShipmentResponseProgressMax = 100;
 
 
 export const CreateShipmentResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number(),
   "reference": zod.string(),
   "supplier": zod.string(),
   "origin": zod.string(),
@@ -123,7 +123,7 @@ export const CreateShipmentResponse = zod.object({
   "mode": zod.enum(['air', 'sea', 'road']),
   "eta": zod.string(),
   "status": zod.enum(['in_transit', 'customs', 'delivered', 'attention']),
-  "progress": zod.int().min(createShipmentResponseProgressMin).max(createShipmentResponseProgressMax),
+  "progress": zod.number().min(createShipmentResponseProgressMin).max(createShipmentResponseProgressMax),
   "risk": zod.enum(['low', 'medium', 'high']),
   "ncm": zod.string(),
   "value": zod.number(),
@@ -136,7 +136,7 @@ export const CreateShipmentResponse = zod.object({
  * @summary Get shipment details
  */
 export const GetShipmentParams = zod.object({
-  "id": zod.coerce.number().int()
+  "id": zod.coerce.number()
 })
 
 export const getShipmentResponseProgressMin = 0;
@@ -145,7 +145,7 @@ export const getShipmentResponseProgressMax = 100;
 
 
 export const GetShipmentResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number(),
   "reference": zod.string(),
   "supplier": zod.string(),
   "origin": zod.string(),
@@ -153,7 +153,7 @@ export const GetShipmentResponse = zod.object({
   "mode": zod.enum(['air', 'sea', 'road']),
   "eta": zod.string(),
   "status": zod.enum(['in_transit', 'customs', 'delivered', 'attention']),
-  "progress": zod.int().min(getShipmentResponseProgressMin).max(getShipmentResponseProgressMax),
+  "progress": zod.number().min(getShipmentResponseProgressMin).max(getShipmentResponseProgressMax),
   "risk": zod.enum(['low', 'medium', 'high']),
   "ncm": zod.string(),
   "value": zod.number(),
@@ -166,7 +166,7 @@ export const GetShipmentResponse = zod.object({
  * @summary Update shipment status and milestones
  */
 export const UpdateShipmentParams = zod.object({
-  "id": zod.coerce.number().int()
+  "id": zod.coerce.number()
 })
 
 export const updateShipmentBodyProgressMin = 0;
@@ -176,7 +176,7 @@ export const updateShipmentBodyProgressMax = 100;
 
 export const UpdateShipmentBody = zod.object({
   "status": zod.enum(['in_transit', 'customs', 'delivered', 'attention']).optional(),
-  "progress": zod.int().min(updateShipmentBodyProgressMin).max(updateShipmentBodyProgressMax).optional(),
+  "progress": zod.number().min(updateShipmentBodyProgressMin).max(updateShipmentBodyProgressMax).optional(),
   "lastEvent": zod.string().optional(),
   "risk": zod.enum(['low', 'medium', 'high']).optional()
 })
@@ -187,7 +187,7 @@ export const updateShipmentResponseProgressMax = 100;
 
 
 export const UpdateShipmentResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number(),
   "reference": zod.string(),
   "supplier": zod.string(),
   "origin": zod.string(),
@@ -195,7 +195,7 @@ export const UpdateShipmentResponse = zod.object({
   "mode": zod.enum(['air', 'sea', 'road']),
   "eta": zod.string(),
   "status": zod.enum(['in_transit', 'customs', 'delivered', 'attention']),
-  "progress": zod.int().min(updateShipmentResponseProgressMin).max(updateShipmentResponseProgressMax),
+  "progress": zod.number().min(updateShipmentResponseProgressMin).max(updateShipmentResponseProgressMax),
   "risk": zod.enum(['low', 'medium', 'high']),
   "ncm": zod.string(),
   "value": zod.number(),
@@ -237,13 +237,13 @@ export const ValidateNcmResponse = zod.object({
  * @summary List automation rules
  */
 export const ListAutomationsResponseItem = zod.object({
-  "id": zod.int(),
+  "id": zod.number(),
   "name": zod.string(),
   "description": zod.string(),
   "trigger": zod.string(),
   "action": zod.string(),
   "active": zod.boolean(),
-  "runs": zod.int()
+  "runs": zod.number()
 })
 export const ListAutomationsResponse = zod.array(ListAutomationsResponseItem)
 
@@ -252,17 +252,17 @@ export const ListAutomationsResponse = zod.array(ListAutomationsResponseItem)
  * @summary Toggle an automation rule
  */
 export const ToggleAutomationParams = zod.object({
-  "id": zod.coerce.number().int()
+  "id": zod.coerce.number()
 })
 
 export const ToggleAutomationResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number(),
   "name": zod.string(),
   "description": zod.string(),
   "trigger": zod.string(),
   "action": zod.string(),
   "active": zod.boolean(),
-  "runs": zod.int()
+  "runs": zod.number()
 })
 
 

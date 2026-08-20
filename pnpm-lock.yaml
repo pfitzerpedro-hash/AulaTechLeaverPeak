@@ -522,6 +522,9 @@ importers:
       '@workspace/api-client-react':
         specifier: workspace:*
         version: link:../../lib/api-client-react
+      '@workspace/truenorth-design-system-app':
+        specifier: workspace:*
+        version: link:../truenorth-design-system-app
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1

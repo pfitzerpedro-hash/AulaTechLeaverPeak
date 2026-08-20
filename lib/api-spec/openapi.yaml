@@ -188,7 +188,7 @@ components:
       in: path
       required: true
       schema:
-        type: integer
+        type: number
   schemas:
     HealthStatus:
       type: object
@@ -201,7 +201,7 @@ components:
       type: object
       required: [id, reference, supplier, origin, destination, mode, eta, status, progress, risk, ncm, value, lastEvent]
       properties:
-        id: { type: integer }
+        id: { type: number }
         reference: { type: string }
         supplier: { type: string }
         origin: { type: string }
@@ -213,7 +213,7 @@ components:
         status:
           type: string
           enum: [in_transit, customs, delivered, attention]
-        progress: { type: integer, minimum: 0, maximum: 100 }
+        progress: { type: number, minimum: 0, maximum: 100 }
         risk:
           type: string
           enum: [low, medium, high]
@@ -241,7 +241,7 @@ components:
         status:
           type: string
           enum: [in_transit, customs, delivered, attention]
-        progress: { type: integer, minimum: 0, maximum: 100 }
+        progress: { type: number, minimum: 0, maximum: 100 }
         lastEvent: { type: string }
         risk:
           type: string
@@ -250,8 +250,8 @@ components:
       type: object
       required: [activeShipments, attentionItems, customsClearance, avoidedFines, complianceRate, monthlyTrend]
       properties:
-        activeShipments: { type: integer }
-        attentionItems: { type: integer }
+        activeShipments: { type: number }
+        attentionItems: { type: number }
         customsClearance: { type: number }
         avoidedFines: { type: number }
         complianceRate: { type: number }
@@ -274,12 +274,12 @@ components:
       required: [label, value]
       properties:
         label: { type: string }
-        value: { type: integer }
+        value: { type: number }
     Activity:
       type: object
       required: [id, title, description, timestamp, tone]
       properties:
-        id: { type: integer }
+        id: { type: number }
         title: { type: string }
         description: { type: string }
         timestamp: { type: string }
@@ -317,11 +317,11 @@ components:
       type: object
       required: [id, name, description, trigger, action, active, runs]
       properties:
-        id: { type: integer }
+        id: { type: number }
         name: { type: string }
         description: { type: string }
         trigger: { type: string }
         action: { type: string }
         active: { type: boolean }
-        runs: { type: integer }
+        runs: { type: number }
 
