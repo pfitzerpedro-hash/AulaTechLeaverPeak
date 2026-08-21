@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "yZ818Qnq4teNipsukwJ7o"
+uri = "file://PRD.md"
+type = "text"
+title = "PRD — TrueNorth Design System"
+description = "Documento de requisitos do design system do TrueNorth."
+logical_id = "0c28b76f-5b1f-4529-b3b8-c3fa35d55a66"
+content_hash = "sha256:03c6a692395fdb03558ab464744c75a14e2c4298e5d7bda29364fbbbd907f941"
+size = 14702
+mtime_ms = 1787183598794
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:e78361dd-f62f-4f82-b2c5-92c843d2a203/0c28b76f-5b1f-4529-b3b8-c3fa35d55a66/0eb58eb5-826b-43d3-9e53-d0e9d9fea8b8"
+storage_version_token = "1787183654081760"
+content_type = "text/markdown"

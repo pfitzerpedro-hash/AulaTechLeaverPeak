@@ -1,0 +1,19 @@
+kind = "design-system"
+previewPath = "/truenorth-design-system/"
+title = "TrueNorth Design System"
+description = "A living design system for TrueNorth, a trade-compliance SaaS for importers and customs brokers. It formalizes the navy, gold, and slate visual language, status semantics, data-first typography, spacing, navigation, and reusable dashboard components."
+version = "1.0.0"
+id = "artifacts/truenorth-design-system"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/truenorth-design-system/" ]
+localPort = 24497
+
+[services.development]
+run = "pnpm --filter @workspace/truenorth-design-system run dev"
+
+[services.env]
+PORT = "24497"
+BASE_PATH = "/truenorth-design-system/"
