@@ -16,6 +16,13 @@ export const shipmentsTable = pgTable("shipments", {
   ncm: text("ncm").notNull(),
   value: numeric("value", { precision: 14, scale: 2 }).notNull(),
   lastEvent: text("last_event").notNull(),
+  containerNumber: text("container_number").notNull().default("PENDING"),
+  containerType: text("container_type").notNull().default("40HC"),
+  sealNumber: text("seal_number").notNull().default("N/A"),
+  grossWeightKg: numeric("gross_weight_kg", { precision: 12, scale: 2 }).notNull().default("0"),
+  volumeM3: numeric("volume_m3", { precision: 10, scale: 3 }).notNull().default("0"),
+  packageCount: integer("package_count").notNull().default(0),
+  inspectionStatus: text("inspection_status").notNull().default("pending"),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

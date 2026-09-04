@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { ShipmentInspectionStatus } from './shipmentInspectionStatus';
 import type { ShipmentMode } from './shipmentMode';
 import type { ShipmentRisk } from './shipmentRisk';
 import type { ShipmentStatus } from './shipmentStatus';
@@ -27,5 +28,15 @@ export interface Shipment {
   ncm: string;
   value: number;
   lastEvent: string;
+  containerNumber: string;
+  containerType: string;
+  sealNumber: string;
+  /** @minimum 0 */
+  grossWeightKg: number;
+  /** @minimum 0 */
+  volumeM3: number;
+  /** @minimum 0 */
+  packageCount: number;
+  inspectionStatus: ShipmentInspectionStatus;
   updatedAt?: string;
 }

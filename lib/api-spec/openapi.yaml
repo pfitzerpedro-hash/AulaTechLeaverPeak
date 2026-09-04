@@ -199,7 +199,7 @@ components:
         - status
     Shipment:
       type: object
-      required: [id, reference, supplier, origin, destination, mode, eta, status, progress, risk, ncm, value, lastEvent]
+      required: [id, reference, supplier, origin, destination, mode, eta, status, progress, risk, ncm, value, lastEvent, containerNumber, containerType, sealNumber, grossWeightKg, volumeM3, packageCount, inspectionStatus]
       properties:
         id: { type: number }
         reference: { type: string }
@@ -220,10 +220,19 @@ components:
         ncm: { type: string }
         value: { type: number }
         lastEvent: { type: string }
+        containerNumber: { type: string }
+        containerType: { type: string }
+        sealNumber: { type: string }
+        grossWeightKg: { type: number, minimum: 0 }
+        volumeM3: { type: number, minimum: 0 }
+        packageCount: { type: integer, minimum: 0 }
+        inspectionStatus:
+          type: string
+          enum: [pending, scheduled, checking, released, discrepancy]
         updatedAt: { type: string }
     ShipmentInput:
       type: object
-      required: [reference, supplier, origin, destination, mode, eta, ncm, value]
+      required: [reference, supplier, origin, destination, mode, eta, ncm, value, containerNumber, containerType, sealNumber, grossWeightKg, volumeM3, packageCount, inspectionStatus]
       properties:
         reference: { type: string, minLength: 1 }
         supplier: { type: string, minLength: 1 }
@@ -235,6 +244,15 @@ components:
         eta: { type: string, minLength: 1 }
         ncm: { type: string, minLength: 4 }
         value: { type: number, minimum: 0 }
+        containerNumber: { type: string, minLength: 1 }
+        containerType: { type: string, minLength: 1 }
+        sealNumber: { type: string, minLength: 1 }
+        grossWeightKg: { type: number, minimum: 0 }
+        volumeM3: { type: number, minimum: 0 }
+        packageCount: { type: integer, minimum: 0 }
+        inspectionStatus:
+          type: string
+          enum: [pending, scheduled, checking, released, discrepancy]
     ShipmentUpdate:
       type: object
       properties:
