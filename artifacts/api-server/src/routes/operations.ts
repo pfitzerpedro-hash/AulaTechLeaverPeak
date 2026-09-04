@@ -36,6 +36,13 @@ const sampleShipments = [
     ncm: "8536.50.90",
     value: "184500.00",
     lastEvent: "Aguardando conferência documental",
+    containerNumber: "MSCU-482019-6",
+    containerType: "40HC",
+    sealNumber: "SL-982174",
+    grossWeightKg: "12840.50",
+    volumeM3: "58.400",
+    packageCount: 486,
+    inspectionStatus: "checking",
   },
   {
     reference: "IMP-2026-0839",
@@ -50,6 +57,13 @@ const sampleShipments = [
     ncm: "8471.60.53",
     value: "92800.00",
     lastEvent: "Divergência de descrição no invoice",
+    containerNumber: "TEMU-713805-2",
+    containerType: "20GP",
+    sealNumber: "SL-441920",
+    grossWeightKg: "6840.00",
+    volumeM3: "27.100",
+    packageCount: 214,
+    inspectionStatus: "discrepancy",
   },
   {
     reference: "IMP-2026-0827",
@@ -64,6 +78,13 @@ const sampleShipments = [
     ncm: "6204.62.00",
     value: "41600.00",
     lastEvent: "Em trânsito para o terminal",
+    containerNumber: "HLCU-298471-0",
+    containerType: "40HC",
+    sealNumber: "SL-776301",
+    grossWeightKg: "9240.75",
+    volumeM3: "49.800",
+    packageCount: 362,
+    inspectionStatus: "scheduled",
   },
   {
     reference: "IMP-2026-0812",
@@ -78,6 +99,13 @@ const sampleShipments = [
     ncm: "8414.80.19",
     value: "215300.00",
     lastEvent: "Desembaraço concluído",
+    containerNumber: "CMAU-604219-8",
+    containerType: "40GP",
+    sealNumber: "SL-118402",
+    grossWeightKg: "11260.20",
+    volumeM3: "52.650",
+    packageCount: 405,
+    inspectionStatus: "released",
   },
 ];
 
@@ -100,7 +128,21 @@ const ensureSeed = async (): Promise<void> => {
   if (!seedPromise) {
     seedPromise = (async () => {
       const [existing] = await db.select({ id: shipmentsTable.id }).from(shipmentsTable).limit(1);
-      if (existing) return;
+      if (existing) {
+        const shipments = await db.select().from(shipmentsTable);
+        const backfill = [
+          { containerNumber: "MSCU-482019-6", containerType: "40HC", sealNumber: "SL-982174", grossWeightKg: "12840.50", volumeM3: "58.400", packageCount: 486, inspectionStatus: "checking" },
+          { containerNumber: "TEMU-713805-2", containerType: "20GP", sealNumber: "SL-441920", grossWeightKg: "6840.00", volumeM3: "27.100", packageCount: 214, inspectionStatus: "discrepancy" },
+          { containerNumber: "HLCU-298471-0", containerType: "40HC", sealNumber: "SL-776301", grossWeightKg: "9240.75", volumeM3: "49.800", packageCount: 362, inspectionStatus: "scheduled" },
+          { containerNumber: "CMAU-604219-8", containerType: "40GP", sealNumber: "SL-118402", grossWeightKg: "11260.20", volumeM3: "52.650", packageCount: 405, inspectionStatus: "released" },
+        ];
+        for (const [index, shipment] of shipments.entries()) {
+          if (shipment.containerNumber !== "PENDING") continue;
+          const data = backfill[index % backfill.length];
+          await db.update(shipmentsTable).set({ ...data, updatedAt: new Date() }).where(eq(shipmentsTable.id, shipment.id));
+        }
+        return;
+      }
       await db.insert(shipmentsTable).values(sampleShipments);
       await db.insert(activitiesTable).values(sampleActivities);
       await db.insert(automationsTable).values(sampleAutomations);
@@ -117,6 +159,8 @@ const ensureSeed = async (): Promise<void> => {
 const toShipment = (row: typeof shipmentsTable.$inferSelect) => ({
   ...row,
   value: Number(row.value),
+  grossWeightKg: Number(row.grossWeightKg),
+  volumeM3: Number(row.volumeM3),
   updatedAt: row.updatedAt.toISOString(),
 });
 

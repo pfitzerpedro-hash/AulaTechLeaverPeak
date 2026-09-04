@@ -63,6 +63,12 @@ export const ListShipmentsQueryParams = zod.object({
 export const listShipmentsResponseProgressMin = 0;
 export const listShipmentsResponseProgressMax = 100;
 
+export const listShipmentsResponseGrossWeightKgMin = 0;
+
+export const listShipmentsResponseVolumeM3Min = 0;
+
+export const listShipmentsResponsePackageCountMin = 0;
+
 
 
 export const ListShipmentsResponseItem = zod.object({
@@ -79,6 +85,13 @@ export const ListShipmentsResponseItem = zod.object({
   "ncm": zod.string(),
   "value": zod.number(),
   "lastEvent": zod.string(),
+  "containerNumber": zod.string(),
+  "containerType": zod.string(),
+  "sealNumber": zod.string(),
+  "grossWeightKg": zod.number().min(listShipmentsResponseGrossWeightKgMin),
+  "volumeM3": zod.number().min(listShipmentsResponseVolumeM3Min),
+  "packageCount": zod.int().min(listShipmentsResponsePackageCountMin),
+  "inspectionStatus": zod.enum(['pending', 'scheduled', 'checking', 'released', 'discrepancy']),
   "updatedAt": zod.string().optional()
 })
 export const ListShipmentsResponse = zod.array(ListShipmentsResponseItem)
@@ -98,6 +111,15 @@ export const createShipmentBodyValueMin = 0;
 
 
 
+
+export const createShipmentBodyGrossWeightKgMin = 0;
+
+export const createShipmentBodyVolumeM3Min = 0;
+
+export const createShipmentBodyPackageCountMin = 0;
+
+
+
 export const CreateShipmentBody = zod.object({
   "reference": zod.string().min(1),
   "supplier": zod.string().min(1),
@@ -106,11 +128,24 @@ export const CreateShipmentBody = zod.object({
   "mode": zod.enum(['air', 'sea', 'road']),
   "eta": zod.string().min(1),
   "ncm": zod.string().min(createShipmentBodyNcmMin),
-  "value": zod.number().min(createShipmentBodyValueMin)
+  "value": zod.number().min(createShipmentBodyValueMin),
+  "containerNumber": zod.string().min(1),
+  "containerType": zod.string().min(1),
+  "sealNumber": zod.string().min(1),
+  "grossWeightKg": zod.number().min(createShipmentBodyGrossWeightKgMin),
+  "volumeM3": zod.number().min(createShipmentBodyVolumeM3Min),
+  "packageCount": zod.int().min(createShipmentBodyPackageCountMin),
+  "inspectionStatus": zod.enum(['pending', 'scheduled', 'checking', 'released', 'discrepancy'])
 })
 
 export const createShipmentResponseProgressMin = 0;
 export const createShipmentResponseProgressMax = 100;
+
+export const createShipmentResponseGrossWeightKgMin = 0;
+
+export const createShipmentResponseVolumeM3Min = 0;
+
+export const createShipmentResponsePackageCountMin = 0;
 
 
 
@@ -128,6 +163,13 @@ export const CreateShipmentResponse = zod.object({
   "ncm": zod.string(),
   "value": zod.number(),
   "lastEvent": zod.string(),
+  "containerNumber": zod.string(),
+  "containerType": zod.string(),
+  "sealNumber": zod.string(),
+  "grossWeightKg": zod.number().min(createShipmentResponseGrossWeightKgMin),
+  "volumeM3": zod.number().min(createShipmentResponseVolumeM3Min),
+  "packageCount": zod.int().min(createShipmentResponsePackageCountMin),
+  "inspectionStatus": zod.enum(['pending', 'scheduled', 'checking', 'released', 'discrepancy']),
   "updatedAt": zod.string().optional()
 })
 
@@ -141,6 +183,12 @@ export const GetShipmentParams = zod.object({
 
 export const getShipmentResponseProgressMin = 0;
 export const getShipmentResponseProgressMax = 100;
+
+export const getShipmentResponseGrossWeightKgMin = 0;
+
+export const getShipmentResponseVolumeM3Min = 0;
+
+export const getShipmentResponsePackageCountMin = 0;
 
 
 
@@ -158,6 +206,13 @@ export const GetShipmentResponse = zod.object({
   "ncm": zod.string(),
   "value": zod.number(),
   "lastEvent": zod.string(),
+  "containerNumber": zod.string(),
+  "containerType": zod.string(),
+  "sealNumber": zod.string(),
+  "grossWeightKg": zod.number().min(getShipmentResponseGrossWeightKgMin),
+  "volumeM3": zod.number().min(getShipmentResponseVolumeM3Min),
+  "packageCount": zod.int().min(getShipmentResponsePackageCountMin),
+  "inspectionStatus": zod.enum(['pending', 'scheduled', 'checking', 'released', 'discrepancy']),
   "updatedAt": zod.string().optional()
 })
 
@@ -184,6 +239,12 @@ export const UpdateShipmentBody = zod.object({
 export const updateShipmentResponseProgressMin = 0;
 export const updateShipmentResponseProgressMax = 100;
 
+export const updateShipmentResponseGrossWeightKgMin = 0;
+
+export const updateShipmentResponseVolumeM3Min = 0;
+
+export const updateShipmentResponsePackageCountMin = 0;
+
 
 
 export const UpdateShipmentResponse = zod.object({
@@ -200,6 +261,13 @@ export const UpdateShipmentResponse = zod.object({
   "ncm": zod.string(),
   "value": zod.number(),
   "lastEvent": zod.string(),
+  "containerNumber": zod.string(),
+  "containerType": zod.string(),
+  "sealNumber": zod.string(),
+  "grossWeightKg": zod.number().min(updateShipmentResponseGrossWeightKgMin),
+  "volumeM3": zod.number().min(updateShipmentResponseVolumeM3Min),
+  "packageCount": zod.int().min(updateShipmentResponsePackageCountMin),
+  "inspectionStatus": zod.enum(['pending', 'scheduled', 'checking', 'released', 'discrepancy']),
   "updatedAt": zod.string().optional()
 })
 

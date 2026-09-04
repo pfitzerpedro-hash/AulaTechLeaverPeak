@@ -37,6 +37,17 @@ export const ShipmentRisk = {
   high: 'high',
 } as const;
 
+export type ShipmentInspectionStatus = typeof ShipmentInspectionStatus[keyof typeof ShipmentInspectionStatus];
+
+
+export const ShipmentInspectionStatus = {
+  pending: 'pending',
+  scheduled: 'scheduled',
+  checking: 'checking',
+  released: 'released',
+  discrepancy: 'discrepancy',
+} as const;
+
 export interface Shipment {
   id: number;
   reference: string;
@@ -55,6 +66,16 @@ export interface Shipment {
   ncm: string;
   value: number;
   lastEvent: string;
+  containerNumber: string;
+  containerType: string;
+  sealNumber: string;
+  /** @minimum 0 */
+  grossWeightKg: number;
+  /** @minimum 0 */
+  volumeM3: number;
+  /** @minimum 0 */
+  packageCount: number;
+  inspectionStatus: ShipmentInspectionStatus;
   updatedAt?: string;
 }
 
@@ -65,6 +86,17 @@ export const ShipmentInputMode = {
   air: 'air',
   sea: 'sea',
   road: 'road',
+} as const;
+
+export type ShipmentInputInspectionStatus = typeof ShipmentInputInspectionStatus[keyof typeof ShipmentInputInspectionStatus];
+
+
+export const ShipmentInputInspectionStatus = {
+  pending: 'pending',
+  scheduled: 'scheduled',
+  checking: 'checking',
+  released: 'released',
+  discrepancy: 'discrepancy',
 } as const;
 
 export interface ShipmentInput {
@@ -83,6 +115,19 @@ export interface ShipmentInput {
   ncm: string;
   /** @minimum 0 */
   value: number;
+  /** @minLength 1 */
+  containerNumber: string;
+  /** @minLength 1 */
+  containerType: string;
+  /** @minLength 1 */
+  sealNumber: string;
+  /** @minimum 0 */
+  grossWeightKg: number;
+  /** @minimum 0 */
+  volumeM3: number;
+  /** @minimum 0 */
+  packageCount: number;
+  inspectionStatus: ShipmentInputInspectionStatus;
 }
 
 export type ShipmentUpdateStatus = typeof ShipmentUpdateStatus[keyof typeof ShipmentUpdateStatus];
