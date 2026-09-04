@@ -225,6 +225,8 @@ router.post("/shipments", async (req, res): Promise<void> => {
   const [shipment] = await db.insert(shipmentsTable).values({
     ...parsed.data,
     value: String(parsed.data.value),
+    grossWeightKg: String(parsed.data.grossWeightKg),
+    volumeM3: String(parsed.data.volumeM3),
     status: "in_transit",
     progress: 0,
     risk: "low",

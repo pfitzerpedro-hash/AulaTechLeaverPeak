@@ -225,7 +225,7 @@ components:
         sealNumber: { type: string }
         grossWeightKg: { type: number, minimum: 0 }
         volumeM3: { type: number, minimum: 0 }
-        packageCount: { type: integer, minimum: 0 }
+        packageCount: { type: number, minimum: 0, multipleOf: 1 }
         inspectionStatus:
           type: string
           enum: [pending, scheduled, checking, released, discrepancy]
@@ -249,7 +249,7 @@ components:
         sealNumber: { type: string, minLength: 1 }
         grossWeightKg: { type: number, minimum: 0 }
         volumeM3: { type: number, minimum: 0 }
-        packageCount: { type: integer, minimum: 0 }
+        packageCount: { type: number, minimum: 0, multipleOf: 1 }
         inspectionStatus:
           type: string
           enum: [pending, scheduled, checking, released, discrepancy]
