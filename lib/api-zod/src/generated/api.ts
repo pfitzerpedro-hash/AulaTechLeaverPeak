@@ -68,6 +68,7 @@ export const listShipmentsResponseGrossWeightKgMin = 0;
 export const listShipmentsResponseVolumeM3Min = 0;
 
 export const listShipmentsResponsePackageCountMin = 0;
+export const listShipmentsResponsePackageCountMultipleOf = 1;
 
 
 
@@ -90,7 +91,7 @@ export const ListShipmentsResponseItem = zod.object({
   "sealNumber": zod.string(),
   "grossWeightKg": zod.number().min(listShipmentsResponseGrossWeightKgMin),
   "volumeM3": zod.number().min(listShipmentsResponseVolumeM3Min),
-  "packageCount": zod.int().min(listShipmentsResponsePackageCountMin),
+  "packageCount": zod.number().min(listShipmentsResponsePackageCountMin).multipleOf(listShipmentsResponsePackageCountMultipleOf),
   "inspectionStatus": zod.enum(['pending', 'scheduled', 'checking', 'released', 'discrepancy']),
   "updatedAt": zod.string().optional()
 })
@@ -117,6 +118,7 @@ export const createShipmentBodyGrossWeightKgMin = 0;
 export const createShipmentBodyVolumeM3Min = 0;
 
 export const createShipmentBodyPackageCountMin = 0;
+export const createShipmentBodyPackageCountMultipleOf = 1;
 
 
 
@@ -134,7 +136,7 @@ export const CreateShipmentBody = zod.object({
   "sealNumber": zod.string().min(1),
   "grossWeightKg": zod.number().min(createShipmentBodyGrossWeightKgMin),
   "volumeM3": zod.number().min(createShipmentBodyVolumeM3Min),
-  "packageCount": zod.int().min(createShipmentBodyPackageCountMin),
+  "packageCount": zod.number().min(createShipmentBodyPackageCountMin).multipleOf(createShipmentBodyPackageCountMultipleOf),
   "inspectionStatus": zod.enum(['pending', 'scheduled', 'checking', 'released', 'discrepancy'])
 })
 
@@ -146,6 +148,7 @@ export const createShipmentResponseGrossWeightKgMin = 0;
 export const createShipmentResponseVolumeM3Min = 0;
 
 export const createShipmentResponsePackageCountMin = 0;
+export const createShipmentResponsePackageCountMultipleOf = 1;
 
 
 
@@ -168,7 +171,7 @@ export const CreateShipmentResponse = zod.object({
   "sealNumber": zod.string(),
   "grossWeightKg": zod.number().min(createShipmentResponseGrossWeightKgMin),
   "volumeM3": zod.number().min(createShipmentResponseVolumeM3Min),
-  "packageCount": zod.int().min(createShipmentResponsePackageCountMin),
+  "packageCount": zod.number().min(createShipmentResponsePackageCountMin).multipleOf(createShipmentResponsePackageCountMultipleOf),
   "inspectionStatus": zod.enum(['pending', 'scheduled', 'checking', 'released', 'discrepancy']),
   "updatedAt": zod.string().optional()
 })
@@ -189,6 +192,7 @@ export const getShipmentResponseGrossWeightKgMin = 0;
 export const getShipmentResponseVolumeM3Min = 0;
 
 export const getShipmentResponsePackageCountMin = 0;
+export const getShipmentResponsePackageCountMultipleOf = 1;
 
 
 
@@ -211,7 +215,7 @@ export const GetShipmentResponse = zod.object({
   "sealNumber": zod.string(),
   "grossWeightKg": zod.number().min(getShipmentResponseGrossWeightKgMin),
   "volumeM3": zod.number().min(getShipmentResponseVolumeM3Min),
-  "packageCount": zod.int().min(getShipmentResponsePackageCountMin),
+  "packageCount": zod.number().min(getShipmentResponsePackageCountMin).multipleOf(getShipmentResponsePackageCountMultipleOf),
   "inspectionStatus": zod.enum(['pending', 'scheduled', 'checking', 'released', 'discrepancy']),
   "updatedAt": zod.string().optional()
 })
@@ -244,6 +248,7 @@ export const updateShipmentResponseGrossWeightKgMin = 0;
 export const updateShipmentResponseVolumeM3Min = 0;
 
 export const updateShipmentResponsePackageCountMin = 0;
+export const updateShipmentResponsePackageCountMultipleOf = 1;
 
 
 
@@ -266,7 +271,7 @@ export const UpdateShipmentResponse = zod.object({
   "sealNumber": zod.string(),
   "grossWeightKg": zod.number().min(updateShipmentResponseGrossWeightKgMin),
   "volumeM3": zod.number().min(updateShipmentResponseVolumeM3Min),
-  "packageCount": zod.int().min(updateShipmentResponsePackageCountMin),
+  "packageCount": zod.number().min(updateShipmentResponsePackageCountMin).multipleOf(updateShipmentResponsePackageCountMultipleOf),
   "inspectionStatus": zod.enum(['pending', 'scheduled', 'checking', 'released', 'discrepancy']),
   "updatedAt": zod.string().optional()
 })
