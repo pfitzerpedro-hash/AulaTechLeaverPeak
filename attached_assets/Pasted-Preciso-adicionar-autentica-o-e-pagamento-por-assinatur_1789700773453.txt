@@ -1,0 +1,33 @@
+Preciso adicionar autenticação e pagamento por assinatura ao meu site de importação/verificação de documentos. Implemente exatamente como descrito abaixo, em modo de TESTE (nunca ativar conta real do Stripe nem usar cartão de verdade).
+
+=== 1. AUTENTICAÇÃO (Replit Auth com Google) ===
+
+- Ative o Replit Auth no projeto e configure "Entrar com Google" como método de login.
+- No banco de dados, crie/ajuste a tabela de usuários usando como chave primária o IDENTIFICADOR ESTÁVEL retornado pelo provedor (o "sub"/ID do Replit Auth), NUNCA o e-mail e NUNCA o CPF. Guarde também nome, e-mail e foto retornados, mas só como dados, não como chave.
+- Proteja todas as rotas internas do app (upload de documento, dashboard, histórico de verificações, configurações) exigindo sessão ativa. Quem não estiver logado deve ser redirecionado para a tela de login ao tentar acessar essas URLs diretamente.
+- Adicione um botão/menu de "Sair" que encerra a sessão de verdade no servidor (não só esconde o menu no front-end).
+- Depois de implementar, rode e me mostre evidência destes três testes (são o critério de aceite da atividade):
+  1. Depois de logar com Google, o usuário aparece na tabela de usuários do banco.
+  2. Recarregar a página (F5) mantém o usuário logado, não volta pra tela de login.
+  3. Depois de clicar em "Sair", colar a URL de uma tela interna (ex: /dashboard) NÃO reabre a sessão — deve redirecionar para o login.
+
+=== 2. PAGAMENTO (Stripe, modo de teste, assinatura mensal) ===
+
+- Integre o Stripe em modo de TESTE. Use variáveis de ambiente/secrets do Replit para guardar as chaves: a chave pk_ (publicável) pode ir no front-end; a chave sk_ (secreta) só pode existir no back-end/servidor — nunca no código do navegador nem em nenhum arquivo versionado.
+- Crie um produto no Stripe com um preço recorrente mensal (assinatura) representando o plano de acesso ao serviço de verificação de documentos.
+- O fluxo de cobrança deve seguir o padrão da aula: ao clicar em "Assinar", o app cria uma Checkout Session do Stripe e redireciona o usuário para o domínio do Stripe (checkout hospedado) — o pagamento acontece lá, meu servidor nunca vê dados de cartão. Depois do pagamento, o Stripe redireciona de volta para uma URL de sucesso no meu app.
+- Crie um endpoint de webhook (ex: /api/stripe/webhook) que recebe a confirmação do Stripe diretamente no servidor (essa confirmação NÃO passa pelo navegador do usuário) e, a partir dela, atualiza no banco o status de assinatura do usuário (ativo/inativo).
+- Use o status de assinatura salvo no banco (não uma variável de sessão no front-end) para liberar ou bloquear o acesso à funcionalidade de verificação de documentos: sem assinatura ativa, o usuário consegue logar e ver o dashboard, mas não consegue rodar uma verificação — deve ver uma tela pedindo para assinar.
+- Depois de implementar, teste com os cartões de teste do Stripe e me diga o resultado de cada um (não só o caminho de sucesso):
+  - 4242 4242 4242 4242 → aprovado
+  - 4000 0000 0000 0002 → recusado pelo emissor
+  - 4000 0000 0000 0069 → cartão expirado
+  - 4000 0000 0000 0127 → CVC incorreto
+  - 4000 0027 6000 3184 → exige autenticação adicional
+  Para cada recusa, mostre que o app trata o erro de forma clara para o usuário (não só "erro genérico").
+
+=== 3. INTEGRAÇÃO COM O RESTO DO APP ===
+
+- Jornada esperada: usuário chega no site → entra com Google (autenticação) → vê o dashboard e histórico (só banco de dados) → tenta verificar um documento de importação → se não tiver assinatura ativa, é levado para a tela de assinatura → paga no Stripe → volta para o app com acesso liberado → passa a poder enviar documentos para verificação.
+- Não misture chave de teste com chave de produção nem objetos criados em um modo com o outro modo.
+- Ao final, monte um resumo curto me dizendo: quais variáveis de ambiente/secrets foram criadas, qual é a URL do webhook configurada no Stripe, e o status atual (funcionando/pendente) de cada um dos 3 testes de login e dos 5 testes de cartão acima.
